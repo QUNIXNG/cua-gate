@@ -60,12 +60,13 @@ live.mjs                    持续采集的独立 runner
 - 屏幕采集需要可访问的本机 CUA MCP 服务。
 - 视频模式需要 FFmpeg；只做屏幕判断时不需要。
 - `CUA_GATE_DIR` 指定运行脚本目录，`CUA_GATE_STATE` 指定状态文件（默认 `~/.pi/agent/lib/cua-gate/state.json`）。
+- `PIDECK_CUA_MCP_URL` 指定 MCP 端点，只接受回环地址（`127.0.0.1` / `localhost` / `::1`）；非回环、URL 里带账号密码、端点返回重定向都会直接报错，`Authorization` 头不出本机。
 
 状态、截图、日志只存本机，不上传。
 
 ## 版本
 
-当前 `v0.2.4`。见 [Releases](https://github.com/QUNIXNG/cua-gate/releases)。
+当前 `v0.2.5`。见 [Releases](https://github.com/QUNIXNG/cua-gate/releases)。
 
 ## 许可
 

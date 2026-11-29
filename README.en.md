@@ -60,12 +60,13 @@ Continuous capture, frame selection, and the contact sheet in `live` reuse modul
 - A reachable local CUA MCP service for screen capture.
 - FFmpeg for video mode only.
 - `CUA_GATE_DIR` overrides the runtime script directory; `CUA_GATE_STATE` overrides the state file (default `~/.pi/agent/lib/cua-gate/state.json`).
+- `PIDECK_CUA_MCP_URL` sets the MCP endpoint and must be a loopback address (`127.0.0.1` / `localhost` / `::1`). Non-loopback hosts, URLs carrying credentials, and endpoint redirects are rejected outright, so the `Authorization` header never leaves the machine.
 
 State, screenshots, and logs stay on the local machine.
 
 ## Version
 
-Current `v0.2.4`. See [Releases](https://github.com/QUNIXNG/cua-gate/releases).
+Current `v0.2.5`. See [Releases](https://github.com/QUNIXNG/cua-gate/releases).
 
 ## License
 
