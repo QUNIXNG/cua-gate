@@ -52,7 +52,7 @@ live.mjs                    持续采集的独立 runner
 
 ## 上游
 
-`live` 的持续采集、变化选帧与拼图复用上游 [SAOS-3624/dsh-see-now](https://github.com/SAOS-3624/dsh-see-now)（Apache-2.0），依赖为 npm 上的 `dsh-see-now@^0.2.9`。悬浮窗用上游 0.2.4 起支持的环境变量 `DSH_SEE_NO_WINDOW=1` 关闭，不依赖私有 fork。悬浮窗、语音和 DSH 宿主集成不在本扩展范围内。
+`live` 的持续采集、变化选帧与拼图复用上游 [SAOS-3624/dsh-see-now](https://github.com/SAOS-3624/dsh-see-now)（Apache-2.0），依赖为 npm 上的 `dsh-see-now@^0.4.2`。悬浮窗用上游 0.2.4 起支持的环境变量 `DSH_SEE_NO_WINDOW=1` 关闭，不依赖私有 fork。悬浮窗、语音和 DSH 宿主集成不在本扩展范围内。
 
 ## 环境要求
 
@@ -66,7 +66,7 @@ live.mjs                    持续采集的独立 runner
 
 ## 版本
 
-当前 `v0.2.5`。见 [Releases](https://github.com/QUNIXNG/cua-gate/releases)。
+当前 `v0.2.6`。见 [Releases](https://github.com/QUNIXNG/cua-gate/releases)。
 
 ## 许可
 

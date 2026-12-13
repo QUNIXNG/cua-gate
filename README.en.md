@@ -52,7 +52,7 @@ live.mjs                      standalone runner for continuous capture
 
 ## Upstream
 
-Continuous capture, frame selection, and the contact sheet in `live` reuse modules from [SAOS-3624/dsh-see-now](https://github.com/SAOS-3624/dsh-see-now) (Apache-2.0), consumed as `dsh-see-now@^0.2.9` from npm. The overlay window is disabled with `DSH_SEE_NO_WINDOW=1` (supported upstream since 0.2.4), so no private fork is needed. The overlay, voice, and DSH host integration are out of scope here.
+Continuous capture, frame selection, and the contact sheet in `live` reuse modules from [SAOS-3624/dsh-see-now](https://github.com/SAOS-3624/dsh-see-now) (Apache-2.0), consumed as `dsh-see-now@^0.4.2` from npm. The overlay window is disabled with `DSH_SEE_NO_WINDOW=1` (supported upstream since 0.2.4), so no private fork is needed. The overlay, voice, and DSH host integration are out of scope here.
 
 ## Requirements
 
@@ -66,7 +66,7 @@ State, screenshots, and logs stay on the local machine.
 
 ## Version
 
-Current `v0.2.5`. See [Releases](https://github.com/QUNIXNG/cua-gate/releases).
+Current `v0.2.6`. See [Releases](https://github.com/QUNIXNG/cua-gate/releases).
 
 ## License
 
