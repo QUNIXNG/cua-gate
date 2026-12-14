@@ -35,10 +35,10 @@ Frequently used parameters: `region` (`bottom:25%`, `top:30%`, or `x,y,w,h`), `l
 pi install git:github.com/QUNIXNG/cua-gate
 ```
 
-The runtime script must live in `~/.pi/agent/lib/cua-gate/` (or wherever `CUA_GATE_DIR` points). The entry file only assembles parameters, spawns `node cua-gate.mjs`, and returns the script's JSON. Scoring, capture, and input all live in the script, so problems reproduce outside Pi:
+The Git install includes the runtime. For actions other than `live`, the extension looks for `cua-gate.mjs` in `CUA_GATE_DIR`, then `~/.pi/agent/lib/cua-gate/`, then the bundled `lib/cua-gate/`. To run the bundled script outside Pi, start at the repository root:
 
 ```bash
-node ~/.pi/agent/lib/cua-gate/cua-gate.mjs once --mcp
+node lib/cua-gate/cua-gate.mjs once --mcp
 ```
 
 ## Layout

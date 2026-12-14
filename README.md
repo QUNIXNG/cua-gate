@@ -35,10 +35,10 @@ Pi 扩展：在截屏、连续看屏、视频采样之前先做**本地变化评
 pi install git:github.com/QUNIXNG/cua-gate
 ```
 
-运行时脚本需要放在 `~/.pi/agent/lib/cua-gate/`（或用 `CUA_GATE_DIR` 指定），入口文件只做三件事：装配参数 → `spawn node cua-gate.mjs` → 把脚本输出的 JSON 交回。判分、采集、输入全在脚本里，出问题可以脱离 Pi 单独复现：
+通过 Git 安装后无需手动复制脚本。除 `live` 外，扩展依次在 `CUA_GATE_DIR`、`~/.pi/agent/lib/cua-gate/` 和随包的 `lib/cua-gate/` 中查找 `cua-gate.mjs`。要脱离 Pi 验证随包脚本，在仓库根目录运行：
 
 ```bash
-node ~/.pi/agent/lib/cua-gate/cua-gate.mjs once --mcp
+node lib/cua-gate/cua-gate.mjs once --mcp
 ```
 
 ## 文件布局

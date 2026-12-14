@@ -1,10 +1,10 @@
 /**
  * cua-gate 扩展 — 屏幕闸门工具 `cua_look`
  *
- * 运行时脚本在 `~/.pi/agent/lib/cua-gate/`（可用 CUA_GATE_DIR 覆盖）。
+ * 脚本查找顺序：CUA_GATE_DIR → ~/.pi/agent/lib/cua-gate/ → 随包的 lib/cua-gate/。
  * 本文件只做三件事：装配参数 → spawn `node cua-gate.mjs` → 把脚本输出的 JSON 行原样交回。
  * 判分 / 采集 / 状态 / 视觉描述全在脚本里，出问题能脱离 pi 单独复现：
- *   node ~/.pi/agent/lib/cua-gate/cua-gate.mjs once --mcp
+ *   node lib/cua-gate/cua-gate.mjs once --mcp（在仓库根目录运行）
  *
  * 状态文件走 `$CUA_GATE_STATE`（未设则用 ~/.pi/agent/lib/cua-gate/state.json），
  * 因为屏幕是全局一份，基线不该跟着项目目录走。
@@ -13,6 +13,7 @@ import { spawn } from "node:child_process";
 import { existsSync } from "node:fs";
 import { homedir } from "node:os";
 import { isAbsolute, join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 import { Type } from "typebox";
 import type { Static } from "typebox";
 import { StringEnum } from "@earendil-works/pi-ai";
@@ -21,6 +22,7 @@ import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
 const HOME_CANDIDATES = [
 	process.env.CUA_GATE_DIR,
 	join(homedir(), ".pi", "agent", "lib", "cua-gate"),
+	fileURLToPath(new URL("./lib/cua-gate/", import.meta.url)),
 ].filter((d): d is string => Boolean(d));
 
 function runtimeFile(): string {
